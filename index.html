@@ -14,7 +14,7 @@
 </head>
 <body>
   <div class="page">
-    <!-- 미니멀 상단 프로필 헤더 (Dribbble / 노트폴리오 감성) -->
+    <!-- 미니멀 상단 프로필 헤더 -->
     <header class="profile-header">
       <div class="container">
         <div class="profile-top">
@@ -39,7 +39,7 @@
         <!-- 2탭 네비게이션 -->
         <nav class="tabs" role="tablist" aria-label="페이지 탭">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="portfolio" type="button">
-            포트폴리오 <span class="tab-count">6</span>
+            포트폴리오 <span class="tab-count">9</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="commission" type="button">
             의뢰 안내 · 가격표
@@ -49,15 +49,15 @@
     </header>
 
     <main class="container main-content">
-      <!-- 탭 1: 포트폴리오 (첫 화면 — 순수 작품 쇼케이스) -->
+      <!-- 탭 1: 포트폴리오 (3x3 그리드 + 클릭 시 실제 작동 영상 재생) -->
       <section class="tab-panel active" id="panel-portfolio" role="tabpanel">
         <div class="panel-bar">
           <div class="filter-pills" role="group" aria-label="작업물 분류">
-            <button class="pill active" data-filter="all" type="button">전체</button>
+            <button class="pill active" data-filter="all" type="button">전체 (9)</button>
             <button class="pill" data-filter="physics" type="button">물리 · 기믹</button>
-            <button class="pill" data-filter="prop" type="button">단품 · 액세서리</button>
+            <button class="pill" data-filter="prop" type="button">단품 · 착용 소품</button>
           </div>
-          <span class="panel-hint">작품을 클릭하면 제작 범위와 큰 화면을 확인할 수 있습니다.</span>
+          <span class="panel-hint">카드를 클릭하면 실제 기믹 작동 영상과 제작 범위를 확인할 수 있습니다.</span>
         </div>
 
         <div class="shot-grid">
@@ -66,14 +66,83 @@
             data-scope="3D 모델링 · 턱 분리 리깅 · PhysBone & Dynamic Bone"
             data-format=".unitypackage (MA) / .warudo"
             data-desc="고개 움직임에 따라 턱이 자연스럽게 흔들리도록 턱 파츠를 분리 리깅하고, VRChat(PhysBone)과 와루도(Dynamic Bone) 양쪽에서 동일하게 반응하도록 세팅한 작업입니다."
-            data-img="./assets/work-yangban-physics.gif">
+            data-img="./assets/work-yangban-physics.gif"
+            data-video="./assets/demos/demo-yangban.mp4">
             <div class="shot-thumb">
               <img src="./assets/work-yangban-physics.gif" alt="양반탈 턱 물리 실시간 작동 GIF" loading="lazy" />
-              <span class="shot-badge">GIF</span>
+              <span class="shot-badge">▶ 영상</span>
             </div>
             <div class="shot-info">
               <h2 class="shot-title">양반탈 턱 물리 세팅</h2>
               <p class="shot-sub">모델링 · 턱 분리 리깅 · 고개 반응 물리</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="physics"
+            data-title="조선 각궁 &amp; 특수 화살 세트"
+            data-scope="무기 풀세트 모델링 · 4단계 활시위 애니메이션 · 파티클 & 효과음(SFX)"
+            data-format=".unitypackage (MA)"
+            data-desc="4단계 활시위 당김 애니메이션과 화시·효시(피리 소리)·소신기전 등 특수 화살 발사 파티클 및 효과음(SFX) 연동을 구현한 복합 기믹 소품입니다."
+            data-img="./assets/work-gakgung.png"
+            data-video="./assets/demos/demo-gakgung.mp4">
+            <div class="shot-thumb">
+              <img src="./assets/work-gakgung.png" alt="조선 각궁 및 특수 화살 기믹 소품" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
+            </div>
+            <div class="shot-info">
+              <h2 class="shot-title">조선 각궁 &amp; 특수 화살 세트</h2>
+              <p class="shot-sub">복합 모델링 · 활시위 당김 · 파티클 &amp; SFX</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="prop"
+            data-title="전통 호패 3종 (맞춤 명찰)"
+            data-scope="목패 모델링 · 맞춤 문구/문양 텍스처 · 다이내믹 본 물리 · MA 장착"
+            data-format=".unitypackage (MA) / .warudo"
+            data-desc="아바타 닉네임·로고·문양을 적용할 수 있는 목패 액세서리입니다. 자연스럽게 흔들리는 물리 세팅과 단순 명찰·미니 커스텀의 실물 참고 예시입니다."
+            data-img="./assets/work-hopae.png"
+            data-video="./assets/demos/demo-hopae.mp4">
+            <div class="shot-thumb">
+              <img src="./assets/work-hopae.png" alt="전통 호패 3종 3D 아바타 명찰" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
+            </div>
+            <div class="shot-info">
+              <h2 class="shot-title">전통 호패 3종 (맞춤 명찰)</h2>
+              <p class="shot-sub">모델링 · 닉네임 각인 · 물리 흔들림</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="prop"
+            data-title="조족등 &amp; 육모방망이 세트"
+            data-scope="손소품 모델링 · 수평 유지 물리 · 광원(Emission) ON/OFF 토글"
+            data-format=".unitypackage (MA) / .warudo"
+            data-desc="손목 각도가 변해도 등이 아래를 유지하는 수평 유지 기능, 촛불 광원 ON/OFF 토글, lilToon 셰이더 및 MA 원클릭 장착을 세팅했습니다."
+            data-img="./assets/work-jojokdeung.png"
+            data-video="./assets/demos/demo-jojokdeung.mp4">
+            <div class="shot-thumb">
+              <img src="./assets/work-jojokdeung.png" alt="조족등과 육모방망이 3D 소품" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
+            </div>
+            <div class="shot-info">
+              <h2 class="shot-title">조족등 &amp; 육모방망이 세트</h2>
+              <p class="shot-sub">손소품 모델링 · 수평 유지 · 광원 토글</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="physics"
+            data-title="오방기 점괘 인터랙션"
+            data-scope="5색 깃발 모델링 · 랜덤 뽑기 기믹 · 파티클 이펙트 · 효과음(SFX)"
+            data-format=".unitypackage (MA)"
+            data-desc="5색 깃발을 뽑을 때마다 색상별 불꽃·눈꽃 파티클 이펙트와 효과음이 터지고 깃발 천이 자연스럽게 흔들리도록 세팅한 인터랙션 소품입니다."
+            data-img="./assets/work-obanggi.png"
+            data-video="./assets/demos/demo-obanggi.mp4">
+            <div class="shot-thumb">
+              <img src="./assets/work-obanggi.png" alt="오방기 3D 인터랙션 소품" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
+            </div>
+            <div class="shot-info">
+              <h2 class="shot-title">오방기 점괘 인터랙션</h2>
+              <p class="shot-sub">5색 랜덤 기믹 · 파티클 &amp; SFX · 천 물리</p>
             </div>
           </article>
 
@@ -93,62 +162,53 @@
           </article>
 
           <article class="shot-card" data-category="prop"
-            data-title="전통 호패 3종 (맞춤 명찰)"
-            data-scope="목패 모델링 · 맞춤 문구/문양 텍스처 · 술 물리 · MA 장착"
+            data-title="전통 수정과 (유체 셰이더 음료)"
+            data-scope="음료 소품 모델링 · 출렁임(Wobble) 액체 셰이더 · EX 메뉴 ON/OFF"
             data-format=".unitypackage (MA) / .warudo"
-            data-desc="아바타 닉네임·로고·문양을 적용할 수 있는 목패 액세서리입니다. 단순 명찰 제작 또는 기존 에셋 문구·색상 커스텀의 실물 참고 예시입니다."
-            data-img="./assets/work-hopae.png">
+            data-desc="그릇을 기울이거나 흔들면 액체와 고명이 자연스럽게 출렁이는 유체 셰이더 기믹과 VRChat 원형 메뉴 ON/OFF 토글을 적용한 음료 소품입니다."
+            data-img="./assets/work-sujeonggwa.jpg"
+            data-video="./assets/demos/demo-sujeonggwa.mp4">
             <div class="shot-thumb">
-              <img src="./assets/work-hopae.png" alt="전통 호패 3종 3D 아바타 명찰" loading="lazy" />
+              <img src="./assets/work-sujeonggwa.jpg" alt="전통 수정과 3D 음료 소품" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
             </div>
             <div class="shot-info">
-              <h2 class="shot-title">전통 호패 3종 (맞춤 명찰)</h2>
-              <p class="shot-sub">모델링 · 닉네임/문양 각인 · MA 원클릭 장착</p>
+              <h2 class="shot-title">전통 수정과 (액체 기믹 음료)</h2>
+              <p class="shot-sub">음료 모델링 · 액체 출렁임 셰이더 · 토글</p>
             </div>
           </article>
 
           <article class="shot-card" data-category="physics"
-            data-title="조선 각궁 &amp; 특수 화살 세트"
-            data-scope="무기 풀세트 모델링 · 4단계 활시위 애니메이션 · 파티클 & 효과음(SFX)"
+            data-title="액막이 주머니 (파티클 투척)"
+            data-scope="주머니 모델링 · 팥/굵은 소금 투척 파티클 · 제스처 연동 기믹"
             data-format=".unitypackage (MA)"
-            data-desc="4단계 활시위 당김 애니메이션과 화시·효시(피리 소리)·소신기전 등 특수 화살 파티클 및 효과음(SFX) 연동을 구현한 복합 기믹 소품입니다."
-            data-img="./assets/work-gakgung.png">
+            data-desc="주머니에서 붉은 팥과 굵은 소금을 꺼내 뿌리면 정화 파티클 이펙트가 펼쳐지도록 세팅한 손 인터랙션 소품입니다."
+            data-img="./assets/work-pouch.png"
+            data-video="./assets/demos/demo-pouch.mp4">
             <div class="shot-thumb">
-              <img src="./assets/work-gakgung.png" alt="조선 각궁 및 특수 화살 기믹 소품" loading="lazy" />
+              <img src="./assets/work-pouch.png" alt="액막이 주머니 파티클 투척 3D 소품" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
             </div>
             <div class="shot-info">
-              <h2 class="shot-title">조선 각궁 &amp; 특수 화살 세트</h2>
-              <p class="shot-sub">복합 모델링 · 활시위 당김 · 파티클 &amp; SFX</p>
+              <h2 class="shot-title">액막이 주머니 (파티클 투척)</h2>
+              <p class="shot-sub">주머니 모델링 · 팥/소금 뿌리기 이펙트</p>
             </div>
           </article>
 
           <article class="shot-card" data-category="prop"
-            data-title="조족등 &amp; 육모방망이 세트"
-            data-scope="손소품 모델링 · 수평 유지 물리 · 광원(Emission) ON/OFF 토글"
+            data-title="보부상 풀세트 (패랭이 · 봇짐)"
+            data-scope="모자·봇짐 풀세트 모델링 · 갓끈 다이내믹 본 물리 · MA 장착"
             data-format=".unitypackage (MA) / .warudo"
-            data-desc="손목 각도가 변해도 등이 아래를 유지하는 수평 유지 기능, 촛불 광원 ON/OFF 토글, lilToon 셰이더 및 MA 원클릭 장착을 세팅했습니다."
-            data-img="./assets/work-jojokdeung.png">
+            data-desc="패랭이 모자의 갓끈 물리 흔들림(Dynamic Bone/PhysBone)과 내부 소품이 담긴 봇짐을 VRChat 및 와루도 겸용으로 세팅한 착용 소품 세트입니다."
+            data-img="./assets/work-bobusang.png"
+            data-video="./assets/demos/demo-bobusang.mp4">
             <div class="shot-thumb">
-              <img src="./assets/work-jojokdeung.png" alt="조족등과 육모방망이 3D 소품" loading="lazy" />
+              <img src="./assets/work-bobusang.png" alt="보부상 패랭이와 봇짐 3D 소품 세트" loading="lazy" />
+              <span class="shot-badge">▶ 영상</span>
             </div>
             <div class="shot-info">
-              <h2 class="shot-title">조족등 &amp; 육모방망이 세트</h2>
-              <p class="shot-sub">손소품 모델링 · 수평 유지 · 광원 토글</p>
-            </div>
-          </article>
-
-          <article class="shot-card" data-category="physics"
-            data-title="오방기 점괘 인터랙션"
-            data-scope="5색 깃발 모델링 · 랜덤 뽑기 기믹 · 파티클 이펙트 · 천 물리"
-            data-format=".unitypackage (MA)"
-            data-desc="5색 깃발을 뽑을 때마다 색상별 불꽃·눈꽃 파티클 이펙트가 터지고 깃발 천이 자연스럽게 흔들리도록 세팅한 인터랙션 소품입니다."
-            data-img="./assets/work-obanggi.png">
-            <div class="shot-thumb">
-              <img src="./assets/work-obanggi.png" alt="오방기 3D 인터랙션 소품" loading="lazy" />
-            </div>
-            <div class="shot-info">
-              <h2 class="shot-title">오방기 점괘 인터랙션</h2>
-              <p class="shot-sub">5색 랜덤 기믹 · 파티클 이펙트 · 천 물리</p>
+              <h2 class="shot-title">보부상 풀세트 (패랭이 · 봇짐)</h2>
+              <p class="shot-sub">모자·가방 모델링 · 갓끈 물리 · MA 장착</p>
             </div>
           </article>
         </div>
@@ -239,7 +299,7 @@
           </ol>
         </div>
 
-        <!-- 약관 · 저작권 · 환불 · 제외 범위 (법적 분쟁 방지) -->
+        <!-- 약관 · 저작권 · 환불 · 제외 범위 -->
         <div class="block">
           <h2 class="block-title">저작권 · 환불 및 작업 규정</h2>
           <div class="policy-list">
@@ -289,7 +349,7 @@
           </div>
         </div>
 
-        <!-- 문의 채널 (단일 무채색 통일 · 수수료 표기 없음) -->
+        <!-- 문의 채널 -->
         <div class="block" id="contact-section">
           <div class="contact-head">
             <div>
@@ -312,11 +372,12 @@
     </footer>
   </div>
 
-  <!-- 작품 상세 라이트박스 -->
+  <!-- 작품 상세 & 작동 영상 라이트박스 -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="lightbox-dialog">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">×</button>
       <div class="lightbox-visual">
+        <video id="lightboxVideo" controls autoplay loop muted playsinline style="display:none;"></video>
         <img id="lightboxImg" src="" alt="" />
       </div>
       <div class="lightbox-body">
@@ -329,6 +390,10 @@
         </div>
         <p class="lightbox-desc" id="lightboxDesc"></p>
         <div class="lightbox-foot">
+          <div class="media-toggle" id="mediaToggle" style="display:none;">
+            <button class="btn btn-outline btn-sm active" id="showVideoBtn" type="button">▶ 작동 영상</button>
+            <button class="btn btn-outline btn-sm" id="showImgBtn" type="button">대표 이미지</button>
+          </div>
           <button class="btn btn-solid btn-sm" id="lightboxCommissionBtn" type="button">의뢰 안내 · 가격 보기</button>
         </div>
       </div>

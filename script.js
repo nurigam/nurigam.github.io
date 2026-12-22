@@ -88,29 +88,68 @@
     });
   });
 
-  // 4. 라이트박스 모달
+  // 4. 라이트박스 모달 (실제 작동 영상 + 대표 이미지 전환 지원)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVideo = document.getElementById('lightboxVideo');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxScope = document.getElementById('lightboxScope');
   const lightboxFormat = document.getElementById('lightboxFormat');
   const lightboxDesc = document.getElementById('lightboxDesc');
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxCommissionBtn = document.getElementById('lightboxCommissionBtn');
+  const mediaToggle = document.getElementById('mediaToggle');
+  const showVideoBtn = document.getElementById('showVideoBtn');
+  const showImgBtn = document.getElementById('showImgBtn');
+
+  function showVideoMode() {
+    lightboxImg.style.display = 'none';
+    lightboxVideo.style.display = 'block';
+    showVideoBtn.classList.add('active');
+    showImgBtn.classList.remove('active');
+    lightboxVideo.play().catch(() => {});
+  }
+
+  function showImageMode() {
+    lightboxVideo.pause();
+    lightboxVideo.style.display = 'none';
+    lightboxImg.style.display = 'block';
+    showVideoBtn.classList.remove('active');
+    showImgBtn.classList.add('active');
+  }
 
   function closeLightbox() {
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
   }
 
+  showVideoBtn.addEventListener('click', showVideoMode);
+  showImgBtn.addEventListener('click', showImageMode);
+
   cards.forEach((card) => {
     card.addEventListener('click', () => {
+      const videoSrc = card.dataset.video || '';
       lightboxImg.src = card.dataset.img;
       lightboxImg.alt = card.dataset.title;
       lightboxTitle.textContent = card.dataset.title;
       lightboxScope.textContent = card.dataset.scope || '';
       lightboxFormat.textContent = card.dataset.format || '';
       lightboxDesc.textContent = card.dataset.desc || '';
+
+      if (videoSrc) {
+        lightboxVideo.src = videoSrc;
+        lightboxVideo.muted = true;
+        mediaToggle.style.display = 'flex';
+        showVideoMode();
+      } else {
+        lightboxVideo.removeAttribute('src');
+        mediaToggle.style.display = 'none';
+        showImageMode();
+      }
+
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
     });

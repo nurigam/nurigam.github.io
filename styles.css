@@ -609,10 +609,31 @@ code {
   overflow: hidden;
 }
 
-.lightbox-visual img {
+.lightbox-visual img,
+.lightbox-visual video {
   max-height: 62vh;
+  max-width: 100%;
   width: auto;
   object-fit: contain;
+}
+
+.lightbox-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.media-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.media-toggle .btn.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
 }
 
 .lightbox-body {
