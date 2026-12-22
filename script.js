@@ -201,7 +201,7 @@
     card.innerHTML = `
       <div class="channel-info">
         <h3>디스코드 직접 문의</h3>
-        <p>${cfg.discordId ? `ID: ${cfg.discordId} · 친구 추가 후 DM 문의` : '디스코드로 문의 및 컨펌 진행'}</p>
+        <p>${cfg.discordId ? `ID: ${cfg.discordId} · 친구 추가 후 1:1 메시지 문의` : '디스코드로 문의 및 컨펌 진행'}</p>
       </div>
       <div class="channel-btns">
         ${cfg.discordId ? `<button class="btn btn-outline btn-sm" type="button" id="copyDiscordBtn">ID 복사</button>` : ''}
