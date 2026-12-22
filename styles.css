@@ -255,7 +255,7 @@ code {
 
 .shot-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
@@ -498,17 +498,40 @@ code {
 .policy-a strong { color: var(--ink); }
 .policy-item.open .policy-a { display: block; }
 
-/* 문의 채널 */
-.contact-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  flex-wrap: wrap;
+/* 문의 양식 미리보기 박스 */
+.guide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
   margin-bottom: 16px;
 }
 
-.contact-head .block-sub { margin-bottom: 0; }
+.guide-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.guide-box-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guide-box-body {
+  padding: 16px 18px;
+  font-family: inherit;
+  font-size: 0.87rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
 
 .channel-grid {
   display: grid;

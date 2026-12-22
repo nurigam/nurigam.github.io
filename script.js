@@ -107,7 +107,16 @@
     lightboxVideo.style.display = 'block';
     showVideoBtn.classList.add('active');
     showImgBtn.classList.remove('active');
-    lightboxVideo.play().catch(() => {});
+    lightboxVideo.volume = 0.4;
+    lightboxVideo.muted = false;
+    const playPromise = lightboxVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // 브라우저 정책으로 유음 자동재생이 차단되면 음소거 재생으로 자동 전환
+        lightboxVideo.muted = true;
+        lightboxVideo.play().catch(() => {});
+      });
+    }
   }
 
   function showImageMode() {
@@ -141,7 +150,8 @@
 
       if (videoSrc) {
         lightboxVideo.src = videoSrc;
-        lightboxVideo.muted = true;
+        lightboxVideo.volume = 0.4;
+        lightboxVideo.muted = false;
         mediaToggle.style.display = 'flex';
         showVideoMode();
       } else {
@@ -175,20 +185,14 @@
     });
   });
 
-  // 6. 간단한 문의 양식 복사 버튼
-  const inquiryTemplate = [
-    '[누리감 3D 소품 제작 문의]',
-    '1. 희망 패키지: (STANDARD / DELUXE / PREMIUM / MINI CUSTOM)',
-    '2. 사용 플랫폼: (VRChat PC / 와루도)',
-    '3. 참고 이미지: (정면·측면 등 형태가 보이는 이미지 첨부)',
-    '4. 제작 요청 내용 및 희망 마감일:'
-  ].join('\n');
-
+  // 6. 문의 양식 복사 버튼 (화면 미리보기 텍스트와 100% 동일)
+  const inquiryPreviewEl = document.getElementById('inquiryPreviewText');
   document.getElementById('copyGuideBtn').addEventListener('click', () => {
-    copyText(inquiryTemplate, '문의 양식이 클립보드에 복사되었습니다.');
+    const text = inquiryPreviewEl ? inquiryPreviewEl.textContent.trim() : '';
+    copyText(text, '문의 양식이 클립보드에 복사되었습니다.');
   });
 
-  // 7. 문의 및 연결 채널 렌더링 (단일 무채색 통일, 수수료 문구 및 내부 번호 없음)
+  // 7. 문의 및 연결 채널 렌더링 (단일 무채색 통일)
   const panel = document.getElementById('channelPanel');
 
   if (cfg.discordId || cfg.discordInviteUrl) {
@@ -197,7 +201,7 @@
     card.innerHTML = `
       <div class="channel-info">
         <h3>디스코드 직접 문의</h3>
-        <p>${cfg.discordId ? `ID: ${cfg.discordId}` : '디스코드로 문의 및 컨펌 진행'}</p>
+        <p>${cfg.discordId ? `ID: ${cfg.discordId} · 친구 추가 후 DM 문의` : '디스코드로 문의 및 컨펌 진행'}</p>
       </div>
       <div class="channel-btns">
         ${cfg.discordId ? `<button class="btn btn-outline btn-sm" type="button" id="copyDiscordBtn">ID 복사</button>` : ''}
@@ -218,8 +222,7 @@
         <p>${cfg.email}</p>
       </div>
       <div class="channel-btns">
-        <a class="btn btn-outline btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent('[누리감] 3D 소품 제작 문의')}">메일 쓰기</a>
-        <button class="btn btn-outline btn-sm" type="button" id="copyEmailBtn">복사</button>
+        <button class="btn btn-outline btn-sm" type="button" id="copyEmailBtn">주소 복사</button>
       </div>
     `;
     panel.appendChild(card);

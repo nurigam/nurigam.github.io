@@ -39,7 +39,7 @@
         <!-- 2탭 네비게이션 -->
         <nav class="tabs" role="tablist" aria-label="페이지 탭">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="portfolio" type="button">
-            포트폴리오 <span class="tab-count">9</span>
+            포트폴리오 <span class="tab-count">8</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="commission" type="button">
             의뢰 안내 · 가격표
@@ -53,7 +53,7 @@
       <section class="tab-panel active" id="panel-portfolio" role="tabpanel">
         <div class="panel-bar">
           <div class="filter-pills" role="group" aria-label="작업물 분류">
-            <button class="pill active" data-filter="all" type="button">전체 (9)</button>
+            <button class="pill active" data-filter="all" type="button">전체 (8)</button>
             <button class="pill" data-filter="physics" type="button">물리 · 기믹</button>
             <button class="pill" data-filter="prop" type="button">단품 · 착용 소품</button>
           </div>
@@ -62,19 +62,19 @@
 
         <div class="shot-grid">
           <article class="shot-card" data-category="physics"
-            data-title="양반탈 턱 물리 세팅"
-            data-scope="3D 모델링 · 턱 분리 리깅 · PhysBone & Dynamic Bone"
+            data-title="안동 하회탈 4종 &amp; 양반탈 턱 물리"
+            data-scope="4종 모델링 · 양반탈 턱 분리 리깅/물리 · 1슬롯 교체 · 5색 컬러 휠 · BlendShapes 4종"
             data-format=".unitypackage (MA) / .warudo"
-            data-desc="고개 움직임에 따라 턱이 자연스럽게 흔들리도록 턱 파츠를 분리 리깅하고, VRChat(PhysBone)과 와루도(Dynamic Bone) 양쪽에서 동일하게 반응하도록 세팅한 작업입니다."
-            data-img="./assets/work-yangban-physics.gif"
+            data-desc="양반탈·부네탈·이매탈·각시탈 4종을 하나의 합본 프리팹으로 구성하고, 고개 움직임에 반응하는 양반탈 턱 물리(VRChat PhysBone / Warudo Dynamic Bone), 전통 5색 컬러 휠, 얼굴 맞춤 BlendShapes 4종을 세팅한 작업입니다."
+            data-img="./assets/work-hahoe.png"
             data-video="./assets/demos/demo-yangban.mp4">
             <div class="shot-thumb">
-              <img src="./assets/work-yangban-physics.gif" alt="양반탈 턱 물리 실시간 작동 GIF" loading="lazy" />
+              <img src="./assets/work-hahoe.png" alt="안동 하회탈 4종 및 양반탈 턱 물리 3D 소품" loading="lazy" />
               <span class="shot-badge">▶ 영상</span>
             </div>
             <div class="shot-info">
-              <h2 class="shot-title">양반탈 턱 물리 세팅</h2>
-              <p class="shot-sub">모델링 · 턱 분리 리깅 · 고개 반응 물리</p>
+              <h2 class="shot-title">안동 하회탈 4종 &amp; 양반탈 턱 물리</h2>
+              <p class="shot-sub">4종 탈 교체 · 턱 분리 물리 · 5색 컬러 휠</p>
             </div>
           </article>
 
@@ -143,21 +143,6 @@
             <div class="shot-info">
               <h2 class="shot-title">오방기 점괘 인터랙션</h2>
               <p class="shot-sub">5색 랜덤 기믹 · 파티클 &amp; SFX · 천 물리</p>
-            </div>
-          </article>
-
-          <article class="shot-card" data-category="physics"
-            data-title="안동 하회탈 4종 통합 세트"
-            data-scope="4종 모델링 · EX 메뉴 1슬롯 교체 · 전통 5색 컬러 휠 · BlendShapes 4종"
-            data-format=".unitypackage (MA) / .warudo"
-            data-desc="양반탈·부네탈·이매탈·각시탈 4종을 하나의 합본 프리팹으로 구성해 탈 교체, 전통 5색 컬러 휠, 반가면·연지곤지 ON/OFF 및 얼굴 맞춤 BlendShapes 4종을 지원합니다."
-            data-img="./assets/work-hahoe.png">
-            <div class="shot-thumb">
-              <img src="./assets/work-hahoe.png" alt="안동 하회탈 4종 3D 가면 세트" loading="lazy" />
-            </div>
-            <div class="shot-info">
-              <h2 class="shot-title">안동 하회탈 4종 통합 세트</h2>
-              <p class="shot-sub">4종 탈 교체 · 5색 컬러 휠 · 얼굴 맞춤 조절</p>
             </div>
           </article>
 
@@ -351,12 +336,20 @@
 
         <!-- 문의 채널 -->
         <div class="block" id="contact-section">
-          <div class="contact-head">
-            <div>
-              <h2 class="block-title">문의 및 의뢰 채널</h2>
-              <p class="block-sub">참고 이미지와 원하시는 소품 설명을 편한 채널로 보내주시면 확인 후 안내해 드립니다.</p>
+          <h2 class="block-title">문의 및 의뢰 채널</h2>
+          <p class="block-sub">아래 문의 양식을 복사해 참고 이미지와 함께 편한 채널로 보내주시면 확인 후 안내해 드립니다.</p>
+
+          <!-- 복사될 문의 양식 미리보기 박스 -->
+          <div class="guide-box">
+            <div class="guide-box-head">
+              <span class="guide-box-title">문의 시 알려주실 내용</span>
+              <button class="btn btn-solid btn-sm" id="copyGuideBtn" type="button">양식 복사</button>
             </div>
-            <button class="btn btn-outline btn-sm" id="copyGuideBtn" type="button">문의 양식 복사</button>
+            <pre class="guide-box-body" id="inquiryPreviewText">[누리감 3D 소품 제작 문의]
+1. 희망 패키지: (STANDARD / DELUXE / PREMIUM / MINI CUSTOM)
+2. 사용 플랫폼: (VRChat PC / 와루도)
+3. 참고 이미지: (정면·측면 등 형태가 보이는 이미지 첨부)
+4. 제작 요청 내용 및 희망 마감일:</pre>
           </div>
 
           <div class="channel-grid" id="channelPanel"></div>
@@ -377,7 +370,7 @@
     <div class="lightbox-dialog">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">×</button>
       <div class="lightbox-visual">
-        <video id="lightboxVideo" controls autoplay loop muted playsinline style="display:none;"></video>
+        <video id="lightboxVideo" controls autoplay loop playsinline style="display:none;"></video>
         <img id="lightboxImg" src="" alt="" />
       </div>
       <div class="lightbox-body">
