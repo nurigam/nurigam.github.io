@@ -1,14 +1,14 @@
 (function () {
   const cfg = window.NURIGAM_CONFIG || {};
 
-  // 1. Toast 알림
+  // 1. Toast 알림 및 클립보드 복사
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
   async function copyText(text, successMsg) {
@@ -26,69 +26,91 @@
     }
   }
 
-  // 2. 접수 상태 반영
-  const status = cfg.status || 'open';
-  const statusDot = document.getElementById('statusDot');
-  const statusLabel = document.getElementById('statusLabel');
-  const slotNote = document.getElementById('slotNote');
+  // 2. 탭 전환 (포트폴리오 / 의뢰 안내)
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    portfolio: document.getElementById('panel-portfolio'),
+    commission: document.getElementById('panel-commission')
+  };
 
-  statusDot.className = 'status-dot ' + status;
-  statusLabel.textContent = (cfg.statusText && cfg.statusText[status]) || '현재 의뢰 접수 가능';
-  if (cfg.slotNote) slotNote.textContent = cfg.slotNote;
-
-  // 3. 스크롤 리빌 모션
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('visible'));
+  function switchTab(tabName, scrollTop) {
+    const target = panels[tabName] ? tabName : 'portfolio';
+    tabBtns.forEach((btn) => {
+      const active = btn.dataset.tab === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    Object.keys(panels).forEach((key) => {
+      panels[key].classList.toggle('active', key === target);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', target === 'commission' ? '#commission' : '#portfolio');
+    }
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
-  // 4. 작업물 필터
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('.work-card');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const target = btn.dataset.filter;
-      workCards.forEach((card) => {
-        const match = target === 'all' || card.dataset.category === target;
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab, false));
+  });
+
+  document.getElementById('goCommissionBtn').addEventListener('click', () => {
+    switchTab('commission', false);
+    const contactEl = document.getElementById('contact-section');
+    if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  if (window.location.hash === '#commission') {
+    switchTab('commission', false);
+  }
+
+  // 상단 BOOTH 링크 동기화
+  const headerBooth = document.getElementById('headerBoothLink');
+  if (cfg.boothUrl) {
+    headerBooth.href = cfg.boothUrl;
+  } else {
+    headerBooth.style.display = 'none';
+  }
+
+  // 3. 포트폴리오 필터
+  const pills = document.querySelectorAll('.pill');
+  const cards = document.querySelectorAll('.shot-card');
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('hidden', !match);
       });
     });
   });
 
-  // 5. 라이트박스 모달
+  // 4. 라이트박스 모달
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTier = document.getElementById('lightboxTier');
-  const lightboxScope = document.getElementById('lightboxScope');
   const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxScope = document.getElementById('lightboxScope');
+  const lightboxFormat = document.getElementById('lightboxFormat');
   const lightboxDesc = document.getElementById('lightboxDesc');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxCommissionBtn = document.getElementById('lightboxCommissionBtn');
 
   function closeLightbox() {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
   }
 
-  workCards.forEach((card) => {
+  cards.forEach((card) => {
     card.addEventListener('click', () => {
       lightboxImg.src = card.dataset.img;
       lightboxImg.alt = card.dataset.title;
-      lightboxTier.textContent = card.dataset.tier || '';
-      lightboxScope.textContent = card.dataset.scope ? `· ${card.dataset.scope}` : '';
       lightboxTitle.textContent = card.dataset.title;
-      lightboxDesc.textContent = card.dataset.desc;
+      lightboxScope.textContent = card.dataset.scope || '';
+      lightboxFormat.textContent = card.dataset.format || '';
+      lightboxDesc.textContent = card.dataset.desc || '';
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
     });
@@ -102,143 +124,111 @@
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
 
-  // 6. 아코디언
-  document.querySelectorAll('.acc-trigger').forEach((btn) => {
+  lightboxCommissionBtn.addEventListener('click', () => {
+    closeLightbox();
+    switchTab('commission', true);
+  });
+
+  // 5. 규정 아코디언
+  document.querySelectorAll('.policy-q').forEach((btn) => {
     btn.addEventListener('click', () => {
-      btn.closest('.acc-item').classList.toggle('open');
+      btn.closest('.policy-item').classList.toggle('open');
     });
   });
 
-  // 7. 신청 양식 간편 작성기
-  const formState = {
-    tier: 'DELUXE — 일반 3D 소품 + 토글·물리 (90,000원)',
-    platform: 'VRChat PC (Modular Avatar)',
-    payment: '직거래 계좌이체 (선금 50% / 잔금 50%)'
-  };
+  // 6. 간단한 문의 양식 복사 버튼
+  const inquiryTemplate = [
+    '[누리감 3D 소품 제작 문의]',
+    '1. 희망 패키지: (STANDARD / DELUXE / PREMIUM / MINI CUSTOM)',
+    '2. 사용 플랫폼: (VRChat PC / 와루도)',
+    '3. 참고 이미지: (정면·측면 등 형태가 보이는 이미지 첨부)',
+    '4. 제작 요청 내용 및 희망 마감일:'
+  ].join('\n');
 
-  const previewEl = document.getElementById('templatePreview');
-  function renderTemplate() {
-    previewEl.value = [
-      '[누리감 3D 소품 제작 신청서]',
-      `1. 희망 패키지: ${formState.tier}`,
-      `2. 사용 플랫폼: ${formState.platform}`,
-      `3. 결제 방식: ${formState.payment}`,
-      '4. 참고 이미지: (정면·측면 등 형태가 보이는 이미지 첨부)',
-      '5. 제작 요청 내용: (컨셉 · 크기 · 색상 · 원하시는 기능)',
-      '6. 용도 및 희망 마감일: (예: 개인 방송용 / O월 O일 희망)'
-    ].join('\n');
-  }
-  renderTemplate();
-
-  document.querySelectorAll('.chip-row').forEach((row) => {
-    const group = row.dataset.group;
-    row.querySelectorAll('.chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        row.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        formState[group] = chip.dataset.value;
-        renderTemplate();
-      });
-    });
+  document.getElementById('copyGuideBtn').addEventListener('click', () => {
+    copyText(inquiryTemplate, '문의 양식이 클립보드에 복사되었습니다.');
   });
 
-  document.querySelectorAll('.select-tier-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetTier = btn.dataset.tier;
-      formState.tier = targetTier;
-      document.querySelectorAll('.chip-row[data-group="tier"] .chip').forEach((c) => {
-        c.classList.toggle('active', c.dataset.value === targetTier);
-      });
-      renderTemplate();
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      showToast('선택하신 패키지가 신청 양식에 반영되었습니다.');
-    });
-  });
-
-  document.getElementById('copyTemplateBtn').addEventListener('click', () => {
-    copyText(previewEl.value, '신청 양식이 복사되었습니다!');
-  });
-
-  // 8. 문의 채널 렌더링 (내부 번호 노출 없이 깔끔하게 표기)
+  // 7. 문의 및 연결 채널 렌더링 (단일 무채색 통일, 수수료 문구 및 내부 번호 없음)
   const panel = document.getElementById('channelPanel');
 
   if (cfg.discordId || cfg.discordInviteUrl) {
-    const row = document.createElement('div');
-    row.className = 'channel-row';
-    row.innerHTML = `
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.innerHTML = `
       <div class="channel-info">
-        <h3>디스코드 (Discord) <span class="channel-badge">수수료 0%</span></h3>
-        <p>가장 빠른 상담 및 컨펌${cfg.discordId ? ` · ID: <strong>${cfg.discordId}</strong>` : ''}</p>
+        <h3>디스코드 직접 문의</h3>
+        <p>${cfg.discordId ? `ID: ${cfg.discordId}` : '디스코드로 문의 및 컨펌 진행'}</p>
       </div>
-      <div class="channel-actions">
-        ${cfg.discordId ? `<button class="btn btn-gold btn-sm" type="button" id="copyDiscordBtn">ID 복사</button>` : ''}
-        ${cfg.discordInviteUrl ? `<a class="btn btn-ghost btn-sm" href="${cfg.discordInviteUrl}" target="_blank" rel="noopener">서버 입장</a>` : ''}
+      <div class="channel-btns">
+        ${cfg.discordId ? `<button class="btn btn-outline btn-sm" type="button" id="copyDiscordBtn">ID 복사</button>` : ''}
+        ${cfg.discordInviteUrl ? `<a class="btn btn-outline btn-sm" href="${cfg.discordInviteUrl}" target="_blank" rel="noopener">서버 입장</a>` : ''}
       </div>
     `;
-    panel.appendChild(row);
-    const btn = row.querySelector('#copyDiscordBtn');
-    if (btn) btn.addEventListener('click', () => copyText(cfg.discordId, '디스코드 ID(nurigam)가 복사되었습니다!'));
+    panel.appendChild(card);
+    const btn = card.querySelector('#copyDiscordBtn');
+    if (btn) btn.addEventListener('click', () => copyText(cfg.discordId, '디스코드 ID가 복사되었습니다.'));
   }
 
   if (cfg.email) {
-    const row = document.createElement('div');
-    row.className = 'channel-row';
-    row.innerHTML = `
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.innerHTML = `
       <div class="channel-info">
-        <h3>이메일 문의 <span class="channel-badge">수수료 0%</span></h3>
+        <h3>이메일 직접 문의</h3>
         <p>${cfg.email}</p>
       </div>
-      <div class="channel-actions">
-        <a class="btn btn-ghost btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent('[누리감] 3D 소품 제작 의뢰 문의')}">메일 쓰기</a>
-        <button class="btn btn-ghost btn-sm" type="button" id="copyEmailBtn">복사</button>
+      <div class="channel-btns">
+        <a class="btn btn-outline btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent('[누리감] 3D 소품 제작 문의')}">메일 쓰기</a>
+        <button class="btn btn-outline btn-sm" type="button" id="copyEmailBtn">복사</button>
       </div>
     `;
-    panel.appendChild(row);
-    row.querySelector('#copyEmailBtn').addEventListener('click', () => copyText(cfg.email, '이메일 주소가 복사되었습니다!'));
+    panel.appendChild(card);
+    card.querySelector('#copyEmailBtn').addEventListener('click', () => copyText(cfg.email, '이메일 주소가 복사되었습니다.'));
   }
 
   if (cfg.crepeUrl) {
-    const row = document.createElement('div');
-    row.className = 'channel-row';
-    row.innerHTML = `
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.innerHTML = `
       <div class="channel-info">
-        <h3>크레페 안전결제 <span class="channel-badge">카드 · 에스크로</span></h3>
-        <p>커미션 전용 안전결제 창구로 신청</p>
+        <h3>크레페 안전결제</h3>
+        <p>커미션 전용 안전결제 창구</p>
       </div>
-      <div class="channel-actions">
-        <a class="btn btn-ghost btn-sm" href="${cfg.crepeUrl}" target="_blank" rel="noopener">크레페 바로가기</a>
+      <div class="channel-btns">
+        <a class="btn btn-outline btn-sm" href="${cfg.crepeUrl}" target="_blank" rel="noopener">바로가기</a>
       </div>
     `;
-    panel.appendChild(row);
+    panel.appendChild(card);
   }
 
   if (cfg.kmongUrl) {
-    const row = document.createElement('div');
-    row.className = 'channel-row';
-    row.innerHTML = `
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.innerHTML = `
       <div class="channel-info">
-        <h3>크몽 안전결제 <span class="channel-badge">카드 · 안전거래</span></h3>
-        <p>크몽 에스크로 안전결제로 안심하고 의뢰</p>
+        <h3>크몽 안전결제</h3>
+        <p>카드 결제 및 에스크로 안전거래</p>
       </div>
-      <div class="channel-actions">
-        <a class="btn btn-ghost btn-sm" href="${cfg.kmongUrl}" target="_blank" rel="noopener">크몽에서 안전결제하기</a>
+      <div class="channel-btns">
+        <a class="btn btn-outline btn-sm" href="${cfg.kmongUrl}" target="_blank" rel="noopener">크몽 바로가기</a>
       </div>
     `;
-    panel.appendChild(row);
+    panel.appendChild(card);
   }
 
   if (cfg.boothUrl) {
-    const row = document.createElement('div');
-    row.className = 'channel-row';
-    row.innerHTML = `
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+    card.innerHTML = `
       <div class="channel-info">
         <h3>BOOTH 에셋 상점</h3>
-        <p>기성품 3D 에셋 구경 및 즉시 구매</p>
+        <p>기성품 3D 에셋 구경 및 구매</p>
       </div>
-      <div class="channel-actions">
-        <a class="btn btn-ghost btn-sm" href="${cfg.boothUrl}" target="_blank" rel="noopener">상점 보기</a>
+      <div class="channel-btns">
+        <a class="btn btn-outline btn-sm" href="${cfg.boothUrl}" target="_blank" rel="noopener">상점 보기</a>
       </div>
     `;
-    panel.appendChild(row);
+    panel.appendChild(card);
   }
 })();
